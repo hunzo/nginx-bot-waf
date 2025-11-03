@@ -1,0 +1,17 @@
+# ตั้งค่าสถานะ $block_ua เป็น 1 ถ้า User-Agent เข้าข่ายบอท/สแกนเนอร์/ว่างเปล่า
+map $http_user_agent $block_ua {
+  default 0;
+  ""           1;                    # ไม่มี UA
+  ~*curl       1;
+  ~*wget       1;
+  ~*python-    1;
+  ~*python     1;
+  ~*scrapy     1;
+  ~*bot        1;
+  ~*crawler    1;
+  ~*spider     1;
+  ~*nikto      1;
+  ~*sqlmap     1;
+  ~*masscan    1;
+  ~*nessus     1;
+}

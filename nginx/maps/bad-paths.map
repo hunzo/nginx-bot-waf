@@ -1,0 +1,14 @@
+map $request_uri $block_uri {
+  default 0;
+  ~*\.env               1;
+  ~*/\.git              1;
+  ~*/\.htaccess         1;
+  ~*wp-login\.php       1;
+  ~*wp-admin            1;
+  ~*/phpmyadmin         1;
+  ~*/vendor/phpunit     1;
+  ~*/config\.json       1;
+  ~*/id_rsa             1;
+  ~*\/\.\.?\/           1;  # traversal: ./ หรือ ../
+}
+
